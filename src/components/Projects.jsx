@@ -35,6 +35,7 @@ const projects = [
     image: mnistAccuracy,
     description:
       "A handwritten digit classifier built from scratch in NumPy with no backprop: frozen random ReLU features feed a Gaussian (Nadaraya-Watson) kernel smoother. I tuned the bandwidth with leave-one-out cross-validation on all 60K training images, reaching 93% accuracy on the 10K test set.",
+    repo: 'https://github.com/AKUP6/MNIST_Predictor_Kernel_Smoothing',
     demo: 'https://youtu.be/q4gfm7ERARw'
   }
 ]
