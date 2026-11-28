@@ -9,7 +9,7 @@ const projects = [
     title: 'Yarty (iOS App)',
     image: yarty,
     description:
-      "A real-time social heatmap for Yale students. See where people are gathering on campus, discover events, and set smart alerts, with location always anonymized and only aggregated data shown.",
+      "A real-time social heatmap for Yale students: see where people are gathering, discover events, and set smart alerts, with location always anonymized. I built most of the React Native front end, including the clustered event map, navigation, and party listing cards, plus guest lists with Gmail-style live user search, all synced to Supabase. Shipped to the App Store with seed funding from Yale's Tsai CITY.",
     repo: 'https://www.yarty.app/',
     repoLabel: 'Visit Site'
   },
@@ -17,7 +17,7 @@ const projects = [
     title: 'Maestro: AI Composition Companion',
     image: maestro,
     description:
-      'An AI companion for MuseScore that turns a text request, or a hummed melody, into notes written directly on your score in under 15 seconds. It reads the existing score for context, supports the full musical vocabulary (chords, dynamics, tuplets, lyrics and more), and works with MuseScore\'s native undo. Built as a hackathon project.',
+      "An AI companion for MuseScore that turns a text request or a hummed melody into notes on your score in about 15 seconds. On a 3-person team, I co-designed the architecture, where two intermediate languages relay the score to an LLM and its edits back to MuseScore, and built the PyQt6 chat interface. 3rd place, YHack Entertainment Track.",
     repo: 'https://github.com/TidalTunes/Maestro',
     demo: 'https://devpost.com/software/maestro-ef7jbn',
     demoLabel: 'Devpost'
@@ -26,7 +26,7 @@ const projects = [
     title: 'YaleMeals (iOS App)',
     image: yaleMeals,
     description:
-      'An iOS app giving Yale students real-time dining menus and community ratings across all 14 residential colleges, Slifka, and Commons. Includes dietary filters, favorites with alerts, hall open/closed status, walking times, and nutrition tracking. I work on the app as part of the team behind it.',
+      "An iOS app giving Yale's 6,700+ undergrads real-time dining menus and community ratings across all 14 residential colleges, Slifka, and Commons. On the 7-person Yale Computer Society team, I connected the dining map to tappable cards that open each hall's page and built the app's home-screen widgets.",
     repo: 'https://apps.apple.com/us/app/yalemeals/id6755962674',
     repoLabel: 'View on App Store'
   },
@@ -34,8 +34,7 @@ const projects = [
     title: 'MNIST Digit Recognition with Kernel Smoothing',
     image: mnistAccuracy,
     description:
-      'A handwritten digit classifier built from scratch with Gaussian kernel smoothing (Nadaraya-Watson) in NumPy. Tuned the kernel bandwidth h with leave-one-out cross-validation, reaching roughly 93% accuracy, and wrapped it in a small Flask demo.',
-    repo: 'https://github.com/AKUP6/MNIST_Predictor_Kernel_Smoothing',
+      "A handwritten digit classifier built from scratch in NumPy with no backprop: frozen random ReLU features feed a Gaussian (Nadaraya-Watson) kernel smoother. I tuned the bandwidth with leave-one-out cross-validation on all 60K training images, reaching 93% accuracy on the 10K test set.",
     demo: 'https://youtu.be/q4gfm7ERARw'
   }
 ]
@@ -55,9 +54,11 @@ export default function Projects() {
                 <h3 className="project-title">{p.title}</h3>
                 <p className="project-desc">{p.description}</p>
                 <div className="project-actions">
-                  <a href={p.repo} target="_blank" rel="noreferrer">
-                    <button className="btn">{p.repoLabel || 'View Code'}</button>
-                  </a>
+                  {p.repo && (
+                    <a href={p.repo} target="_blank" rel="noreferrer">
+                      <button className="btn">{p.repoLabel || 'View Code'}</button>
+                    </a>
+                  )}
                   {p.demo && (
                     <a href={p.demo} target="_blank" rel="noreferrer">
                       <button className="btn">{p.demoLabel || 'Watch Demo'}</button>

@@ -11,7 +11,10 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    setStatus('Thanks! This demo form does not send yet.')
+    const subject = `Portfolio message from ${form.name}`
+    const body = `${form.message}\n\n${form.name}\n${form.email}`
+    window.location.href = `mailto:matthew.li.mql2@yale.edu?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    setStatus('Opening your email app to send this message…')
   }
 
   return (
@@ -19,7 +22,7 @@ export default function Contact() {
       <div className="container">
         <h2 className="section-title">Contact Me</h2>
         <div className="contact-details">
-          <p><strong>Email:</strong> my.email@example.com</p>
+          <p><strong>Email:</strong> <a href="mailto:matthew.li.mql2@yale.edu">matthew.li.mql2@yale.edu</a></p>
           <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/matthew-li-b88072383" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a></p>
         </div>
         <form className="contact-form" onSubmit={handleSubmit}>
@@ -40,7 +43,7 @@ export default function Contact() {
               <input
                 type="email"
                 name="email"
-                placeholder="you@example.com"
+                placeholder="Your Email"
                 value={form.email}
                 onChange={handleChange}
                 required

@@ -14,7 +14,7 @@ export default function Welcome() {
       <div className="container welcome">
         <div className="welcome-text">
           <h1 className="title">Hi, I'm Matthew Li</h1>
-          <p className="subtitle">Web Designer • Musician • Software Engineer • Entrepreneur</p>
+          <p className="subtitle">Software Engineer • Musician • Entrepreneur • Web Designer</p>
         </div>
         <div className="welcome-headshot">
           <img

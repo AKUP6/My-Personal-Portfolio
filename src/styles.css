@@ -452,7 +452,7 @@ input:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px r
 @media (max-width: 960px) {
   .welcome { grid-template-columns: 1fr; }
   .projects-grid { grid-template-columns: repeat(2, 1fr); }
-  .project-card { height: 50vh; }
+  .project-card { height: auto; min-height: 50vh; }
 }
 @media (max-width: 640px) {
   .form-row { grid-template-columns: 1fr; }
@@ -461,7 +461,7 @@ input:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px r
   .welcome-text .title { font-size: 60px; }
   .welcome-text .subtitle { font-size: 32px; }
   .projects-grid { grid-template-columns: 1fr; }
-  .project-card { height: 50vh; }
+  .project-card { height: auto; min-height: 50vh; }
   .project-body { padding: 24px; }
   .project-title { font-size: 24px; }
   .project-desc { font-size: 16px; }
